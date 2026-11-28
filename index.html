@@ -1,222 +1,195 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Calculadora interactiva de métodos numéricos: búsqueda de raíces e interpolación.">
-<title>Calculadora de Métodos Numéricos | UNMSM</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Métodos Numéricos</title>
 <style>
-:root{--navy:#142f57;--navy2:#203f70;--red:#a50021;--red2:#c01636;--bg:#f3f6fb;--line:#d6e0ee;--muted:#61728b;--white:#fff;--green:#087f5b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#172b4d}
-header{background:white;border-bottom:4px solid var(--red);padding:18px clamp(16px,4vw,48px);display:flex;align-items:center;gap:18px;box-shadow:0 3px 14px #152d5010}
-.seal{width:64px;height:64px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-weight:900;font-size:14px;text-align:center;flex-shrink:0}
-.brand{border-left:2px solid var(--red);padding-left:20px}.brand h1{margin:0;font-size:clamp(20px,3vw,30px);color:var(--navy)}.brand p{margin:5px 0 0;color:var(--muted)}
-header .tagline{margin-left:auto;color:var(--navy);font-family:Georgia,serif;font-style:italic;text-align:right}
-main{max-width:1450px;margin:24px auto;padding:0 18px 30px}.intro{margin-bottom:18px}.intro h2{margin:0 0 6px;font-size:25px;color:var(--navy)}.intro p{margin:0;color:var(--muted);line-height:1.5}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);border-radius:10px;background:white;padding:12px 18px;font-weight:700;color:var(--navy);cursor:pointer}.tab.active,.primary{background:var(--red);color:white;border-color:var(--red)}.tab:hover{border-color:var(--red)}
-.layout{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 22px #1b37600a;overflow:hidden}.panel-head{padding:17px 20px;background:var(--navy);color:white;font-size:18px;font-weight:800}.panel-body{padding:20px}
-label{display:block;font-size:13px;font-weight:750;color:var(--navy);margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #c7d5e7;border-radius:8px;padding:11px 12px;font:inherit;color:#172b4d;background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#4879bd;box-shadow:0 0 0 3px #4879bd20}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:5px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{width:100%;border:0;border-radius:9px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer;margin-top:18px}.primary:hover{background:var(--red2)}.secondary{background:#edf3fb;color:var(--navy);border:1px solid var(--line)}.error{display:none;background:#fff0f1;border:1px solid #f1b7bf;color:#8a1025;border-radius:8px;padding:12px;margin-top:12px;line-height:1.45}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px;background:#edf4fc;border-radius:10px;margin-bottom:18px}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.metric strong{font-size:clamp(16px,2vw,24px);color:var(--navy);overflow-wrap:anywhere}.section-title{font-size:16px;color:var(--navy);margin:18px 0 10px}.table-wrap{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:9px 11px;border-bottom:1px solid #e1e8f2;text-align:center}th{background:#edf4fc;color:var(--navy);position:sticky;top:0}tr:last-child td{border-bottom:0}.chart-wrap{height:300px;border:1px solid var(--line);border-radius:8px;padding:10px}.steps{background:#f7f9fc;border:1px solid var(--line);padding:14px;border-radius:8px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:38px 15px;text-align:center;color:var(--muted);line-height:1.7}.pill{display:inline-block;background:#e4f7ef;color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:800}.point-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.point-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-bottom:8px}.small-btn{border:1px solid var(--line);background:#edf3fb;border-radius:7px;padding:5px 10px;cursor:pointer}.foot{text-align:center;color:#dbe6f7;background:var(--navy);padding:18px;font-size:13px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.tagline{display:none}.metrics{grid-template-columns:1fr 1fr}.chart-wrap{height:260px}}
-@media(max-width:480px){header{gap:10px;padding:14px}.seal{width:48px;height:48px;font-size:11px}.brand{padding-left:12px}.brand p{font-size:12px}.panel-body{padding:14px}.row{gap:8px}.metrics{grid-template-columns:1fr}.tab{flex:1;padding:10px 8px;font-size:13px}}
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#293653;--text:#eef3ff;--muted:#aab7d1;--accent:#69a7ff;--accent2:#8b7cff;--good:#6ee7b7;--bad:#fda4af}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#18284b 0,#0b1020 42%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{padding:28px max(22px,calc((100% - 1200px)/2));border-bottom:1px solid var(--line);background:#0b1020cc}
+header h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:-.7px}header p{margin:7px 0 0;color:var(--muted)}
+main{max-width:1200px;margin:24px auto;padding:0 18px 50px;display:grid;grid-template-columns:250px 1fr;gap:20px}
+nav,.panel,.result-card{background:linear-gradient(180deg,#141e34,#10182a);border:1px solid var(--line);border-radius:16px}
+nav{padding:14px;height:max-content;position:sticky;top:16px}nav h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:8px 10px}
+.navbtn{display:block;width:100%;text-align:left;padding:11px 12px;margin:4px 0;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font:inherit}
+.navbtn:hover,.navbtn.active{background:#223454;color:white}.navbtn.active{box-shadow:inset 3px 0 var(--accent)}
+.content{min-width:0}.panel{padding:22px}.panel h2{margin:0 0 4px;font-size:24px}.sub{color:var(--muted);margin:0 0 20px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;color:#c6d2e8}
+input,select,textarea{width:100%;border:1px solid #344361;background:#0b1324;color:var(--text);padding:11px 12px;border-radius:9px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #69a7ff22}
+.hint{font-size:12px;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button.primary{border:0;background:linear-gradient(100deg,#438df4,#7b72ef);color:white;padding:11px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+button.secondary{border:1px solid var(--line);background:#1a2740;color:var(--text);padding:10px 16px;border-radius:10px;cursor:pointer}
+#output{margin-top:18px;display:grid;gap:14px}.result-card{padding:18px;min-width:0}.result-card h3{margin:0 0 10px;font-size:17px}
+.answer{font-size:22px;font-weight:750;color:var(--good);overflow-wrap:anywhere}
+.error{color:var(--bad);background:#3a1c2a;border:1px solid #71334a;padding:13px;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto;white-space:nowrap}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th{color:#a9caff;background:#1a2944;position:sticky;top:0}td:first-child,th:first-child{text-align:left}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1221;border:1px solid var(--line);padding:13px;border-radius:10px;color:#d8e5ff;font-size:13px}
+canvas{width:100%;height:270px;background:#0a1221;border:1px solid var(--line);border-radius:10px}
+.method-chip{display:inline-block;background:#223454;color:#b9d7ff;padding:4px 9px;border-radius:20px;font-size:12px;margin:8px 0 0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:800px){main{grid-template-columns:1fr}nav{position:static}.navgrid{display:grid;grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
 <body>
-<header>
-  <div class="seal">UNMSM</div>
-  <div class="brand"><h1>Calculadora de Métodos Numéricos</h1><p>Facultad de Ingeniería Electrónica y Eléctrica · Proyecto académico</p></div>
-  <div class="tagline">Ingeniería para<br>un mejor futuro</div>
-</header>
+<header><h1>Calculadora de Métodos Numéricos</h1><p>Herramienta académica interactiva · 5 módulos · 14 métodos</p></header>
 <main>
-  <div class="intro"><h2>Resuelve problemas numéricos paso a paso</h2><p>Selecciona el tipo de problema, el método y los datos de entrada. La calculadora genera resultados, tablas, aproximaciones de error y gráficas cuando corresponde.</p></div>
-  <nav class="tabs" aria-label="Tipo de problema">
-    <button class="tab active" data-mode="roots">Buscar raíces</button>
-    <button class="tab" data-mode="interp">Interpolación</button>
-  </nav>
-  <div class="layout">
-    <section class="panel">
-      <div class="panel-head">① Configuración del problema</div>
-      <div class="panel-body">
-        <label for="method">Método numérico</label><select id="method"></select>
-        <div id="rootFields">
-          <label for="func">Función f(x)</label><input id="func" value="exp(-3*x)-x" spellcheck="false">
-          <div class="hint">Ejemplos: x^3-2*x-5, exp(-3*x)-x, sin(x)-0.5. Usa * para multiplicar.</div>
-          <div id="gWrap" hidden><label for="gfunc">Función de iteración g(x), para xₙ₊₁ = g(xₙ)</label><input id="gfunc" value="cos(x)" spellcheck="false"><div class="hint">Para punto fijo, transforma la ecuación en x = g(x).</div></div>
-          <div class="row"><div><label for="a">Límite inferior (a)</label><input id="a" type="number" value="0" step="any"></div><div><label for="b">Límite superior (b)</label><input id="b" type="number" value="1" step="any"></div></div>
-          <div class="row"><div><label for="tol">Tolerancia</label><input id="tol" type="number" value="0.0001" min="0.0000000001" step="any"></div><div><label for="maxIter">Máx. iteraciones</label><input id="maxIter" type="number" value="100" min="1" max="1000"></div></div>
-          <div id="x0Wrap" style="display:none"><label for="x0">Valor inicial x₀</label><input id="x0" type="number" value="0.5" step="any"></div>
-          <div id="x1Wrap" style="display:none"><label for="x1">Segundo valor inicial x₁</label><input id="x1" type="number" value="1" step="any"></div>
-        </div>
-        <div id="interpFields" hidden>
-          <label>Datos conocidos (xᵢ, yᵢ)</label><div id="points"></div><button class="btn secondary" id="addPoint" type="button" style="margin-top:8px">+ Añadir punto</button>
-                    <label for="targetX">Valor x que deseas interpolar</label><input id="targetX" type="number" value="2.5" step="any">
-          <div class="hint">Introduce al menos dos puntos con valores de x distintos.</div>
-        </div>
-        <button class="btn primary" id="calculate">Calcular resultado</button>
-        <button class="btn secondary" id="reset" style="margin-top:8px">Restablecer valores</button>
-        <div class="error" id="errorBox" role="alert"></div>
-      </div>
-    </section>
-    <section class="panel">
-      <div class="panel-head">② Resultados</div>
-      <div class="panel-body">
-        <div id="empty" class="empty">Completa los datos y pulsa <b>Calcular resultado</b>.<br>Aquí aparecerán el resultado, el procedimiento, la tabla y la gráfica.</div>
-        <div id="results" hidden>
-          <div class="metrics">
-            <div class="metric"><small>Resultado aproximado</small><strong id="answer">—</strong></div>
-            <div class="metric"><small>Error aproximado (%)</small><strong id="errMetric">—</strong></div>
-            <div class="metric"><small>Iteraciones / datos</small><strong id="countMetric">—</strong></div>
-          </div>
-          <div id="status"></div>
-          <h3 class="section-title">Tabla de resultados</h3><div class="table-wrap"><table id="resultTable"></table></div>
-          <div id="chartSection"><h3 class="section-title">Gráfica</h3><div class="chart-wrap"><canvas id="chart"></canvas></div></div>
-          <h3 class="section-title">Procedimiento paso a paso</h3><div class="steps" id="steps"></div>
-          <button class="btn secondary" id="downloadCsv">Descargar tabla en CSV</button>
-        </div>
-      </div>
-    </section>
-  </div>
+<nav>
+<h3>Módulos</h3>
+<div class="navgrid" id="nav"></div>
+</nav>
+<section class="content">
+<div class="panel">
+<h2 id="moduleTitle">Búsqueda de raíces</h2><p class="sub" id="moduleDesc">Encuentra aproximaciones de raíces de funciones.</p>
+<div class="fields" id="fields"></div>
+<div class="actions"><button class="primary" id="run">Calcular resultado</button><button class="secondary" id="reset">Restablecer datos</button></div>
+<div id="output"></div>
+</div>
+</section>
 </main>
-<footer class="foot">UNMSM · Facultad de Ingeniería Electrónica y Eléctrica · Métodos Numéricos</footer>
+<footer>Calculadora educativa · Verifica los resultados según las condiciones de cada método.</footer>
 <script>
+const modules=[
+{ id:'roots',name:'Búsqueda de raíces',desc:'Resuelve f(x)=0 mediante métodos iterativos.',methods:['Bisección','Newton-Raphson','Secante']},
+{ id:'interp',name:'Interpolación',desc:'Construye polinomios interpolantes y splines a partir de puntos.',methods:['Lagrange','Matriz (Vandermonde)','Splines cúbicos','Newton por diferencias divididas']},
+{ id:'integral',name:'Integración numérica',desc:'Aproxima integrales definidas a partir de una función.',methods:['Trapecio','Simpson 1/3','Simpson 3/8']},
+{ id:'deriv',name:'Derivación numérica',desc:'Aproxima la derivada en un punto mediante Taylor y diferencias finitas.',methods:['Series de Taylor','Diferencias finitas']},
+{ id:'ode',name:'Ecuaciones diferenciales',desc:'Resuelve problemas de valor inicial y muestra la evolución de y(x).',methods:['Euler','Runge-Kutta 4']}
+];
+let current=modules[0].id;
 const $=id=>document.getElementById(id);
-let mode='roots', chart=null, lastRows=[], lastHeaders=[];
-const methods={
- roots:[['bisection','Bisección'],['falsepos','Falsa posición'],['newton','Newton-Raphson'],['secant','Secante'],['graphical','Método gráfico'],['fixedpoint','Punto fijo']],
- interp:[
- ['lagrange','Interpolación de Lagrange'],
- ['newtoninterp','Newton por diferencias divididas'],
- ['newtonforward','Newton hacia adelante'],
- ['newtonbackward','Newton hacia atrás'],
- ['linear','Interpolación lineal'],
- ['splineLinear','Splines lineales'],
- ['splineQuadratic','Splines cuadráticos'],
- ['splineCubic','Splines cúbicos naturales'],
- ['matrix','Método matricial (Vandermonde)']
- ]
+const defaults={
+roots:{method:'Bisección',f:'x^3-x-2',a:'1',b:'2',x0:'1.5',x1:'2',tol:'0.000001',max:'50'},
+interp:{method:'Lagrange',points:'0,1\\n1,3\\n2,2\\n3,5',x:'1.5'},
+integral:{method:'Simpson 1/3',f:'sin(x)',a:'0',b:'3.141592653589793',n:'10'},
+deriv:{method:'Series de Taylor',f:'sin(x)',x:'1',h:'0.01',order:'4',scheme:'Central'},
+ode:{method:'Runge-Kutta 4',f:'x+y',x0:'0',y0:'1',h:'0.1',n:'10'}
 };
-function setMode(next){mode=next;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('rootFields').hidden=mode!=='roots';$('interpFields').hidden=mode!=='interp';populateMethods();hideError();$('results').hidden=true;$('empty').hidden=false}
-function populateMethods(){const s=$('method');s.innerHTML='';methods[mode].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.appendChild(o)});updateMethodFields()}
-function updateMethodFields(){const m=$('method').value; $('x0Wrap').style.display=mode==='roots'&&['newton','fixedpoint'].includes(m)?'block':'none';$('x1Wrap').style.display=mode==='roots'&&m==='secant'?'block':'none';if($('gWrap'))$('gWrap').hidden=mode!=='roots'||m!=='fixedpoint';if($('x0Wrap').style.display!=='none')$('x0Wrap').querySelector('label').textContent=m==='fixedpoint'?'Valor inicial x₀':'Valor inicial x₀';if($('hermiteFields'))$('hermiteFields').hidden=true}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$('method').addEventListener('change',updateMethodFields);
-function hideError(){$('errorBox').style.display='none';$('errorBox').textContent=''}
-function showError(msg){$('errorBox').textContent=msg;$('errorBox').style.display='block'}
-function num(id){const v=Number($(id).value);if(!Number.isFinite(v))throw Error('Revisa el campo '+id+': debe contener un número válido.');return v}
-function fFactory(expr){let node;try{node=math.parse(expr);const compiled=node.compile();return x=>{const y=compiled.evaluate({x});if(typeof y!=='number'||!Number.isFinite(y))throw Error('La función no produjo un número válido. Revisa la expresión o el intervalo.');return y}}catch(e){throw Error('No se pudo interpretar la función. Usa expresiones como x^2-4, exp(-3*x)-x o sin(x).')}}
-const fmt=(v,d=8)=>Number.isFinite(v)?Number(v).toPrecision(d).replace(/(?:\.0+|(\.\d+?)0+)$/,'$1'):'—';
-function renderTable(headers,rows){lastHeaders=headers;lastRows=rows;$('resultTable').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+String(v).replace(/</g,'&lt;')+'</td>').join('')+'</tr>').join('')+'</tbody>'}
-function showResult(answer,error,count,headers,rows,steps,chartData,status='Cálculo completado'){ $('empty').hidden=true;$('results').hidden=false;$('answer').textContent=answer;$('errMetric').textContent=error;$('countMetric').textContent=count;$('status').innerHTML='<span class="pill">'+status+'</span>';renderTable(headers,rows);$('steps').textContent=steps;drawChart(chartData)}
-function drawChart(data){const section=$('chartSection');if(!data){section.hidden=true;if(chart){chart.destroy();chart=null}return}section.hidden=false;if(chart)chart.destroy();chart=new Chart($('chart'),{type:'line',data:{datasets:data.datasets},options:{responsive:true,maintainAspectRatio:false,parsing:false,interaction:{intersect:false,mode:'nearest'},plugins:{legend:{position:'top'}},scales:{x:{type:'linear',title:{display:true,text:'x'}},y:{title:{display:true,text:'f(x) / y'}}}}})}
-function rootCalc(){
- const expr=$('func').value.trim();if(!expr)throw Error('Escribe la función f(x).');const f=fFactory(expr),a0=num('a'),b0=num('b'),tol=num('tol'),max=Math.floor(num('maxIter'));if(tol<=0||max<1)throw Error('La tolerancia y el máximo de iteraciones deben ser positivos.');const m=$('method').value;let rows=[],steps=[],root=NaN,err=NaN,converged=false,chartData=null;
- if(m==='bisection'||m==='falsepos'){
-   let a=a0,b=b0,fa=f(a),fb=f(b);if(a>=b)throw Error('El límite inferior debe ser menor que el superior.');if(fa*fb>0)throw Error('El método necesita un intervalo donde f(a) y f(b) tengan signos opuestos.');let prev=null;
-   for(let i=1;i<=max;i++){let c=m==='bisection'?(a+b)/2:(a*fb-b*fa)/(fb-fa);let fc=f(c);err=prev===null?NaN:Math.abs(c-prev)/Math.max(Math.abs(c),1e-14)*100;rows.push([i,fmt(a),fmt(b),fmt(c),fmt(fc),Number.isFinite(err)?fmt(err,6):'—']);steps.push(`Iteración ${i}: a=${fmt(a)}, b=${fmt(b)}; xm=${fmt(c)}; f(xm)=${fmt(fc)}; error=${Number.isFinite(err)?fmt(err,6)+'%':'no definido en la primera iteración'}.`);root=c;if(Math.abs(fc)<=tol||(Number.isFinite(err)&&err<=tol*100)){converged=true;break}if(fa*fc<0){b=c;fb=fc}else{a=c;fa=fc}prev=c}
- } else if(m==='newton'){
-   let x=num('x0');for(let i=1;i<=max;i++){const fx=f(x),h=1e-6*Math.max(1,Math.abs(x)),der=(f(x+h)-f(x-h))/(2*h);if(Math.abs(der)<1e-14)throw Error('La derivada numérica es casi cero. Prueba otro valor inicial.');const xn=x-fx/der;err=Math.abs(xn-x)/Math.max(Math.abs(xn),1e-14)*100;rows.push([i,fmt(x),fmt(fx),fmt(der),fmt(xn),fmt(err,6)]);steps.push(`Iteración ${i}: x=${fmt(x)}, f(x)=${fmt(fx)}, f′(x)≈${fmt(der)}, x nuevo=${fmt(xn)}, error=${fmt(err,6)}%.`);root=xn;if(Math.abs(f(xn))<=tol||Math.abs(xn-x)<=tol){converged=true;break}x=xn}
- } else if(m==='secant'){
-   let x0=num('a'),x1=num('x1');for(let i=1;i<=max;i++){const f0=f(x0),f1=f(x1);if(Math.abs(f1-f0)<1e-14)throw Error('Los valores de la función son demasiado parecidos; prueba otros valores iniciales.');const x2=x1-f1*(x1-x0)/(f1-f0);err=Math.abs(x2-x1)/Math.max(Math.abs(x2),1e-14)*100;rows.push([i,fmt(x0),fmt(x1),fmt(x2),fmt(f(x2)),fmt(err,6)]);steps.push(`Iteración ${i}: x₀=${fmt(x0)}, x₁=${fmt(x1)}, x₂=${fmt(x2)}, f(x₂)=${fmt(f(x2))}, error=${fmt(err,6)}%.`);root=x2;if(Math.abs(f(x2))<=tol||Math.abs(x2-x1)<=tol){converged=true;break}x0=x1;x1=x2}
- } else if(m==='fixedpoint'){
-   const g=fFactory($('gfunc').value.trim());let x=num('x0');
-   for(let i=1;i<=max;i++){const gx=g(x);err=Math.abs(gx-x)/Math.max(Math.abs(gx),1e-14)*100;rows.push([i,fmt(x),fmt(f(x)),fmt(gx),fmt(err,6)]);steps.push(`Iteración ${i}: x${i-1}=${fmt(x)}, g(x${i-1})=${fmt(gx)}, f(x)=${fmt(f(x))}, error relativo aproximado=${fmt(err,6)}%.`);root=gx;if(Math.abs(gx-x)<=tol||Math.abs(f(gx))<=tol){converged=true;break}x=gx}
- } else if(m==='graphical'){
-   if(a0>=b0)throw Error('El límite inferior debe ser menor que el superior.');const samples=2000, data=[];let prevX=a0,prevY=f(a0), candidates=[];
-   data.push([prevX,prevY]);if(Math.abs(prevY)<=tol)candidates.push({x:prevX,y:prevY});
-   for(let i=1;i<=samples;i++){const xx=a0+(b0-a0)*i/samples;let yy;try{yy=f(xx)}catch(e){prevX=xx;prevY=NaN;continue}data.push([xx,yy]);if(Number.isFinite(prevY)&&prevY*yy<0){let lo=prevX,hi=xx,flo=prevY;for(let k=0;k<50;k++){const mid=(lo+hi)/2,fmid=f(mid);if(Math.abs(fmid)<=tol||Math.abs(hi-lo)<=tol){lo=hi=mid;break}if(flo*fmid<=0)hi=mid;else{lo=mid;flo=fmid}}const rx=(lo+hi)/2;candidates.push({x:rx,y:f(rx)})}else if(Math.abs(yy)<=tol)candidates.push({x:xx,y:yy});prevX=xx;prevY=yy}
-   const unique=[];for(const c of candidates)if(!unique.some(u=>Math.abs(u.x-c.x)<Math.max(tol,1e-7)))unique.push(c);if(!unique.length)throw Error('No se detectó una raíz en el intervalo. Prueba otro intervalo o aumenta la precisión.');root=unique[0].x;err=NaN;converged=true;rows=unique.map((r,i)=>[i+1,fmt(r.x),fmt(f(r.x))]);steps.push(`Se evalúa f(x) en ${samples+1} puntos del intervalo [${fmt(a0)}, ${fmt(b0)}].`,`Se localizan cambios de signo y se refina cada intervalo por bisección.`,`Raíces aproximadas encontradas: ${unique.map(r=>fmt(r.x)).join(', ')}.`,`La raíz mostrada como resultado es la primera raíz encontrada dentro del intervalo.`);chartData={datasets:[{label:'f(x)',data:data.map(p=>({x:p[0],y:p[1]})),borderColor:'#1769d2',pointRadius:0,borderWidth:2,showLine:true},{label:'Raíces aproximadas',data:unique.map(r=>({x:r.x,y:0})),borderColor:'#a50021',backgroundColor:'#a50021',pointRadius:5,showLine:false}]};
- }
- if(!chartData){const lo=Math.min(a0,b0),hi=Math.max(a0,b0),pts=[];if(hi>lo){for(let i=0;i<=160;i++){const xx=lo+(hi-lo)*i/160;try{pts.push({x:xx,y:f(xx)})}catch(e){}}chartData={datasets:[{label:'f(x)',data:pts,borderColor:'#1769d2',pointRadius:0,borderWidth:2,showLine:true},{label:'Raíz aproximada',data:[{x:root,y:f(root)}],borderColor:'#a50021',backgroundColor:'#a50021',pointRadius:5,showLine:false}]}}}
- const headers=m==='newton'?['Iteración','xᵢ','f(xᵢ)','f′(xᵢ) aprox.','xᵢ₊₁','Error (%)']:m==='secant'?['Iteración','x₀','x₁','x₂','f(x₂)','Error (%)']:m==='graphical'?['Raíz','x aproximado','f(x)']:m==='fixedpoint'?['Iteración','xᵢ','f(xᵢ)','g(xᵢ)','Error (%)']:['Iteración','a','b','xm','f(xm)','Error (%)'];
- showResult(fmt(root),Number.isFinite(err)?fmt(err,6)+' %':m==='graphical'?'Búsqueda gráfica':'—',rows.length,headers,rows,steps.join('\n'),chartData,converged?'Convergencia / raíz detectada':'Se alcanzó el máximo de iteraciones');}
-
-function getPoints(){const els=[...$('points').querySelectorAll('.point-row')];const pts=els.map(r=>[Number(r.children[0].value),Number(r.children[1].value)]);if(pts.length<2||pts.some(p=>!p.every(Number.isFinite)))throw Error('Ingresa al menos dos pares de datos numéricos válidos.');if(new Set(pts.map(p=>p[0])).size!==pts.length)throw Error('Los valores x no pueden repetirse.');return pts}
-function interpCalc(){
- const pts=getPoints(), x=num('targetX'), m=$('method').value;
- const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]), n=pts.length;
- if(n<2)throw Error('Ingresa al menos dos puntos.');
- const sorted=pts.slice().sort((a,b)=>a[0]-b[0]);
- if(new Set(xs).size!==n)throw Error('Los valores x no pueden repetirse.');
- let y=0, rows=[], steps=[], poly, headers=[];
- const lagrangeEval=(xx,ps=pts)=>ps.reduce((total,p,i)=>total+p[1]*ps.reduce((L,q,j)=>i===j?L:L*(xx-q[0])/(p[0]-q[0]),1),0);
- const diffTable=()=>{let t=[ys.slice()];for(let j=1;j<n;j++)t.push(t[j-1].slice(1).map((v,i)=>(v-t[j-1][i])/(xs[i+j]-xs[i])));return t};
- const newtonEval=xx=>{const t=diffTable();let val=t[0][0],prod=1;for(let j=1;j<n;j++){prod*=xx-xs[j-1];val+=t[j][0]*prod}return val};
- const equally=()=>{const h=xs[1]-xs[0];return h!==0&&xs.every((v,i)=>i===0||Math.abs((v-xs[i-1])-h)<1e-8*Math.max(1,Math.abs(h)));};
- if(m==='lagrange'){
-   y=lagrangeEval(x);poly=lagrangeEval;headers=['i','xᵢ','yᵢ','Lᵢ(x)','yᵢLᵢ(x)'];
-   rows=pts.map((p,i)=>{const L=pts.reduce((v,q,j)=>i===j?v:v*(x-q[0])/(p[0]-q[0]),1);return [i,fmt(p[0]),fmt(p[1]),fmt(L),fmt(p[1]*L)]});
-   steps.push('Se calcula cada base de Lagrange Lᵢ(x).',`Se suman los productos yᵢLᵢ(${fmt(x)}).`,`Resultado: P(${fmt(x)}) = ${fmt(y)}.`);
- } else if(m==='newtoninterp'){
-   const t=diffTable();y=newtonEval(x);poly=newtonEval;headers=['i','xᵢ','yᵢ',...Array.from({length:n-1},(_,i)=>'Orden '+(i+1))];
-   rows=pts.map((p,i)=>[i,fmt(p[0]),fmt(p[1]),...t.slice(0,n-i).map(col=>fmt(col[i]))]);
-   steps.push('Se construye la tabla de diferencias divididas.',t.map((col,j)=>`f[x₀,…,x${j}] = ${fmt(col[0])}`).join('\n'),`Resultado: P(${fmt(x)}) = ${fmt(y)}.`);
- } else if(m==='newtonforward'||m==='newtonbackward'){
-   if(!equally())throw Error('Newton hacia adelante y hacia atrás requieren valores de x igualmente espaciados.');
-   const h=xs[1]-xs[0], t=[ys.slice()];for(let j=1;j<n;j++)t.push(t[j-1].slice(1).map((v,i)=>v-t[j-1][i]));
-   const forward=xx=>{const s=(xx-xs[0])/h;let v=ys[0],term=1;for(let j=1;j<n;j++){term*= (s-(j-1))/j;v+=term*t[j][0]}return v};
-   const backward=xx=>{const s=(xx-xs[n-1])/h;let v=ys[n-1],term=1;for(let j=1;j<n;j++){term*= (s+j-1)/j;v+=term*t[j][t[j].length-1]}return v};
-   poly=m==='newtonforward'?forward:backward;y=poly(x);
-   headers=['i','xᵢ','yᵢ',...Array.from({length:n-1},(_,i)=>'Δ'+(i+1))];rows=pts.map((p,i)=>[i,fmt(p[0]),fmt(p[1]),...t.map(col=>i<col.length?fmt(col[i]):'')]);
-   steps.push(`Espaciado h = ${fmt(h)}.`,`Parámetro s = ${fmt((x-(m==='newtonforward'?xs[0]:xs[n-1]))/h)}.`,`Se aplica la fórmula de Newton ${m==='newtonforward'?'hacia adelante':'hacia atrás'}.`,`Resultado: P(${fmt(x)}) = ${fmt(y)}.`);
- } else if(m==='matrix'){
-   // Vandermonde system: solve for coefficients c₀...cₙ₋₁ of P(x)=c₀+c₁x+...
-   const A=pts.map(p=>Array.from({length:n},(_,j)=>p[0]**j)), rhs=ys.slice();
-   for(let k=0;k<n;k++){
-     let pivot=k;for(let i=k+1;i<n;i++)if(Math.abs(A[i][k])>Math.abs(A[pivot][k]))pivot=i;
-     if(Math.abs(A[pivot][k])<1e-14)throw Error('La matriz de Vandermonde es singular o está mal condicionada. Revisa los valores x.');
-     [A[k],A[pivot]]=[A[pivot],A[k]];[rhs[k],rhs[pivot]]=[rhs[pivot],rhs[k]];
-     const div=A[k][k];for(let j=k;j<n;j++)A[k][j]/=div;rhs[k]/=div;
-     for(let i=0;i<n;i++){if(i===k)continue;const factor=A[i][k];for(let j=k;j<n;j++)A[i][j]-=factor*A[k][j];rhs[i]-=factor*rhs[k];}
-   }
-   const coeff=rhs.slice();const evalM=xx=>coeff.reduce((sum,c,j)=>sum+c*xx**j,0);y=evalM(x);poly=evalM;
-   headers=['Potencia','Coeficiente'];rows=coeff.map((c,j)=>[`x^${j}`,fmt(c)]);
-   steps.push('Se construye la matriz de Vandermonde A·c = y, usando las filas [1, xᵢ, xᵢ², …].','Se resuelve el sistema lineal mediante eliminación de Gauss con pivoteo parcial.',`Polinomio obtenido: P(x) = ${coeff.map((c,j)=>`${fmt(c)}${j===0?'':'·x'+(j===1?'': '^'+j)}`).join(' + ')}.`,`Resultado: P(${fmt(x)}) = ${fmt(y)}.`);
- } else if(m==='linear'||m==='splineLinear'){
-   const ps=sorted;const evalLinear=xx=>{let i=ps.findIndex((p,j)=>j<ps.length-1&&xx>=p[0]&&xx<=ps[j+1][0]);if(i<0)i=xx<ps[0][0]?0:ps.length-2;const p=ps[i],q=ps[i+1];return p[1]+(xx-p[0])*(q[1]-p[1])/(q[0]-p[0])};
-   y=evalLinear(x);poly=evalLinear;headers=['Tramo','xᵢ','yᵢ','xᵢ₊₁','yᵢ₊₁','Pendiente'];rows=ps.slice(0,-1).map((p,i)=>[i,fmt(p[0]),fmt(p[1]),fmt(ps[i+1][0]),fmt(ps[i+1][1]),fmt((ps[i+1][1]-p[1])/(ps[i+1][0]-p[0]))]);
-   steps.push('Se interpola linealmente en el tramo que contiene x.',`Resultado: S(${fmt(x)}) = ${fmt(y)}.`);
- } else if(m==='splineQuadratic'){
-   if(n<3)throw Error('El spline cuadrático requiere al menos tres puntos.');
-   const ps=sorted, h=ps.slice(0,-1).map((p,i)=>ps[i+1][0]-p[0]), b=[], c=Array(n-1).fill(0);
-   // Quadratic spline with c0=0, enforce first-derivative continuity.
-   for(let i=0;i<n-1;i++){const slope=(ps[i+1][1]-ps[i][1])/h[i];b[i]=slope-c[i]*h[i];if(i<n-2)c[i+1]=(slope-b[i])/h[i];}
-   const evalQ=xx=>{let i=ps.findIndex((p,j)=>j<n-1&&xx>=p[0]&&xx<=ps[j+1][0]);if(i<0)i=xx<ps[0][0]?0:n-2;const dx=xx-ps[i][0],slope=(ps[i+1][1]-ps[i][1])/h[i];return ps[i][1]+(slope-c[i]*h[i])*dx+c[i]*dx*dx};
-   y=evalQ(x);poly=evalQ;headers=['Tramo','xᵢ','xᵢ₊₁','a','b','c'];rows=ps.slice(0,-1).map((p,i)=>[i,fmt(p[0]),fmt(ps[i+1][0]),fmt(p[1]),fmt(b[i]),fmt(c[i])]);
-   steps.push('Se construye un polinomio cuadrático por cada tramo, manteniendo continuidad.',`Resultado: S(${fmt(x)}) = ${fmt(y)}.`);
- } else if(m==='splineCubic'){
-   if(n<3)throw Error('El spline cúbico natural requiere al menos tres puntos.');
-   const ps=sorted,h=ps.slice(0,-1).map((p,i)=>ps[i+1][0]-p[0]),alpha=Array(n).fill(0);
-   for(let i=1;i<n-1;i++)alpha[i]=3/h[i]*(ps[i+1][1]-ps[i][1])-3/h[i-1]*(ps[i][1]-ps[i-1][1]);
-   const l=Array(n).fill(1),mu=Array(n).fill(0),z=Array(n).fill(0),c=Array(n).fill(0),b=Array(n-1).fill(0),d=Array(n-1).fill(0);
-   for(let i=1;i<n-1;i++){l[i]=2*(ps[i+1][0]-ps[i-1][0])-h[i-1]*mu[i-1];mu[i]=h[i]/l[i];z[i]=(alpha[i]-h[i-1]*z[i-1])/l[i]}
-   for(let j=n-2;j>=0;j--){c[j]=z[j]-mu[j]*c[j+1];b[j]=(ps[j+1][1]-ps[j][1])/h[j]-h[j]*(c[j+1]+2*c[j])/3;d[j]=(c[j+1]-c[j])/(3*h[j])}
-   const evalC=xx=>{let i=ps.findIndex((p,j)=>j<n-1&&xx>=p[0]&&xx<=ps[j+1][0]);if(i<0)i=xx<ps[0][0]?0:n-2;const dx=xx-ps[i][0];return ps[i][1]+b[i]*dx+c[i]*dx*dx+d[i]*dx*dx*dx};
-   y=evalC(x);poly=evalC;headers=['Tramo','xᵢ','xᵢ₊₁','a','b','c','d'];rows=ps.slice(0,-1).map((p,i)=>[i,fmt(p[0]),fmt(ps[i+1][0]),fmt(p[1]),fmt(b[i]),fmt(c[i]),fmt(d[i])]);
-   steps.push('Se calculan los coeficientes de los splines cúbicos naturales, con segunda derivada nula en los extremos.',`Resultado: S(${fmt(x)}) = ${fmt(y)}.`);
- }
- // Error estimado por comparación con un polinomio de grado inferior; no es una cota universal.
- let errorText='No estimable con estos datos';
- if(n>=3 && ['lagrange','newtoninterp','newtonforward','newtonbackward','matrix'].includes(m)){
-   const low=lagrangeEval(x,pts.slice(0,-1)), ea=Math.abs(y-low), er=Math.abs(y)>1e-14?ea/Math.abs(y)*100:(ea===0?0:NaN);
-   errorText=Number.isFinite(er)?fmt(er,6)+' %':'No definible si el resultado es cero';
-   steps.push(`Estimación del error: comparación con un polinomio de grado inferior. Error absoluto estimado = ${fmt(ea)}; error relativo porcentual estimado = ${errorText}.`);
- } else if(m==='linear'||m.startsWith('spline')) {
-   errorText='No estimable directamente';
-   steps.push('No se muestra un porcentaje de error fiable sin datos adicionales o una comparación independiente.');
- } else {
-   steps.push('Para estimar el error porcentual por comparación se necesitan al menos tres puntos y un método compatible.');
- }
- const min=Math.min(...xs,x),max=Math.max(...xs,x),curve=[];for(let i=0;i<=120;i++){const xx=min+(max-min||1)*i/120;try{curve.push({x:xx,y:poly(xx)})}catch(e){}}
- showResult(fmt(y),errorText,n,headers,rows,steps.join('\n'),{datasets:[{label:'Interpolación',data:curve,borderColor:'#1769d2',pointRadius:0,borderWidth:2},{label:'Datos conocidos',data:pts.map(p=>({x:p[0],y:p[1]})),backgroundColor:'#a50021',borderColor:'#a50021',showLine:false,pointRadius:5},{label:'Valor calculado',data:[{x,y}],backgroundColor:'#087f5b',showLine:false,pointRadius:6}]});
+let vals={};
+function field(key,label,value,full=false,hint=''){return `<div class="field ${full?'full':''}"><label>${label}</label><input id="${key}" value="${String(value).replaceAll('&','&amp;').replaceAll('"','&quot;')}">${hint?`<span class="hint">${hint}</span>`:''}</div>`}
+function selectField(key,label,options){return `<div class="field"><label>${label}</label><select id="${key}">${options.map(o=>`<option>${o}</option>`).join('')}</select></div>`}
+function renderNav(){ $('nav').innerHTML=modules.map(m=>`<button class="navbtn ${m.id===current?'active':''}" data-id="${m.id}">${m.name}</button>`).join('');document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{save();current=b.dataset.id;render()})}
+function save(){let obj={};document.querySelectorAll('#fields input,#fields select').forEach(e=>obj[e.id]=e.value);vals[current]=obj}
+function render(){
+renderNav();const m=modules.find(x=>x.id===current),d={...defaults[current],...(vals[current]||{})};
+$('moduleTitle').textContent=m.name;$('moduleDesc').textContent=m.desc;
+let s=selectField('method','Método',m.methods);
+if(current==='roots')s+=field('f','Función f(x)',d.f,true,'Usa x y funciones como sin(x), cos(x), exp(x), log(x), sqrt(x).')+field('a','Extremo a',d.a)+field('b','Extremo b',d.b)+field('x0','Valor inicial x₀',d.x0)+field('x1','Segundo valor x₁ (Secante)',d.x1)+field('tol','Tolerancia',d.tol)+field('max','Máximo de iteraciones',d.max);
+if(current==='interp')s+=`<div class="field full"><label>Puntos (un par x,y por línea)</label><textarea id="points" rows="5">${d.points}</textarea><span class="hint">Ejemplo: 0,1 en cada línea. Se requieren al menos 2 puntos.</span></div>`+field('x','Evaluar en x =',d.x);
+if(current==='integral')s+=field('f','Función f(x)',d.f,true,'Ejemplos: x^2, sin(x), exp(x).')+field('a','Límite inferior a',d.a)+field('b','Límite superior b',d.b)+field('n','Número de subintervalos n (par para 1/3; múltiplo de 3 para 3/8)',d.n,true);
+if(current==='deriv')s+=field('f','Función f(x)',d.f,true,'Ejemplos: x^3+2*x, sin(x), exp(x).')+field('x','Punto x₀',d.x)+field('h','Paso h',d.h)+field('order','Orden de aproximación (2 a 6)',d.order)+selectField('scheme','Esquema de diferencias', ['Central','Progresiva','Regresiva']);
+if(current==='ode')s+=field('f','Función f(x,y) = y′',d.f,true,'Ejemplo: x+y, y-x^2, sin(x)-y.')+field('x0','Valor inicial x₀',d.x0)+field('y0','Valor inicial y₀',d.y0)+field('h','Tamaño de paso h',d.h)+field('n','Número de pasos',d.n);
+$('fields').innerHTML=s;$('method').value=d.method;$('output').innerHTML='';
+$('run').onclick=()=>{save();calculate()};$('reset').onclick=()=>{delete vals[current];render()};
 }
-$('calculate').addEventListener('click',()=>{hideError();try{if(mode==='roots')rootCalc();else interpCalc()}catch(e){showError(e.message||'Ocurrió un error al calcular.');}});
-function addPoint(x='',y=''){const div=document.createElement('div');div.className='point-row';div.innerHTML=`<input type="number" step="any" placeholder="xᵢ" aria-label="x"><input type="number" step="any" placeholder="yᵢ" aria-label="y"><button class="small-btn" type="button" aria-label="Eliminar punto">×</button>`;div.children[0].value=x;div.children[1].value=y;div.children[2].onclick=()=>{if($('points').children.length>2){div.remove();syncDerivatives()}else showError('Debe conservar al menos dos puntos.')};$('points').appendChild(div)}
-$('addPoint').addEventListener('click',()=>{addPoint();syncDerivatives()});function syncDerivatives(){if(!$('derivatives'))return;const old=[...$('derivatives').querySelectorAll('input')].map(e=>e.value);$('derivatives').innerHTML='';[...$('points').querySelectorAll('.point-row')].forEach((r,i)=>{const d=document.createElement('div');d.className='deriv-row';d.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px';d.innerHTML=`<span style="align-self:center">f′(${r.children[0].value||'x'+i})</span><input type="number" step="any" placeholder="Derivada" value="${old[i]||''}">`;$('derivatives').appendChild(d)})}
-function resetPoints(){$('points').innerHTML='';addPoint(0,1);addPoint(1,3);addPoint(2,2);addPoint(3,5);syncDerivatives()}
-$('reset').addEventListener('click',()=>{ $('func').value='exp(-3*x)-x';$('gfunc').value='cos(x)';$('a').value=0;$('b').value=1;$('tol').value='0.0001';$('maxIter').value=100;$('x0').value=.5;$('x1').value=1;$('targetX').value=2.5;resetPoints();setMode('roots');$('results').hidden=true;$('empty').hidden=false;hideError()});
-$('downloadCsv').addEventListener('click',()=>{const rows=[lastHeaders,...lastRows];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='resultados_metodos_numericos.csv';a.click();URL.revokeObjectURL(url)});
-resetPoints();populateMethods();
+function num(id){let v=Number($(id).value);if(!Number.isFinite(v))throw Error('Revisa el valor numérico de '+id+'.');return v}
+function expr(source,vars=['x']){
+let s=source.replace(/\^/g,'**').replace(/\bpi\b/gi,'Math.PI').replace(/\be\b/g,'Math.E');
+s=s.replace(/\b(sin|cos|tan|asin|acos|atan|sqrt|abs|exp|log|ln|floor|ceil|round)\s*\(/g,'Math.$1(').replace(/Math\.ln\(/g,'Math.log(');
+let fn=new Function(...vars,`"use strict"; return (${s});`);
+return (...args)=>{let y=fn(...args);if(typeof y!=='number'||!Number.isFinite(y))throw Error('La función produjo un valor no válido.');return y}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function show(title,html){$('output').innerHTML+=`<div class="result-card"><h3>${title}</h3>${html}</div>`}
+function table(headers,rows){return `<table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(typeof v==='number'?fmt(v):v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function fmt(x){return Number(x).toPrecision(10).replace(/\.?0+$/,'')}
+function graph(fn,a,b,points=[],label='Función'){
+let c=document.createElement('canvas');c.width=900;c.height=300;let ctx=c.getContext('2d'), xs=[],ys=[];
+for(let i=0;i<=180;i++){let x=a+(b-a)*i/180;try{let y=fn(x);if(Math.abs(y)<1e6){xs.push(x);ys.push(y)}}catch(e){}}
+if(!ys.length)return '<p class="hint">No se pudo representar la gráfica en este intervalo.</p>';
+let ymin=Math.min(...ys),ymax=Math.max(...ys);if(ymin===ymax){ymin-=1;ymax+=1}let pad=(ymax-ymin)*.12;ymin-=pad;ymax+=pad;
+let X=x=>45+(x-a)/(b-a)*820,Y=y=>270-(y-ymin)/(ymax-ymin)*240;
+ctx.strokeStyle='#40516e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(45,15);ctx.lineTo(45,270);ctx.lineTo(870,270);ctx.stroke();
+ctx.strokeStyle='#69a7ff';ctx.lineWidth=2;ctx.beginPath();let started=false;
+for(let i=0;i<=180;i++){let x=a+(b-a)*i/180;try{let y=fn(x);if(!Number.isFinite(y)||Math.abs(y)>1e6){started=false;continue}if(!started){ctx.moveTo(X(x),Y(y));started=true}else ctx.lineTo(X(x),Y(y))}catch(e){started=false}}
+ctx.stroke();ctx.fillStyle='#6ee7b7';for(let p of points){ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),5,0,Math.PI*2);ctx.fill()}
+ctx.fillStyle='#aab7d1';ctx.font='12px Arial';ctx.fillText(fmt(a),42,290);ctx.fillText(fmt(b),835,290);ctx.fillText(fmt(ymax),4,22);ctx.fillText(fmt(ymin),4,266);
+return c;
+}
+function attachGraph(title,fn,a,b,pts=[]){let c=graph(fn,a,b,pts);show(title,'');$('output').lastElementChild.appendChild(c)}
+function parsePoints(){let lines=$('points').value.trim().split(/\n+/),p=lines.map(line=>line.trim().split(/[,\s;]+/).map(Number));if(p.some(r=>r.length!==2||!r.every(Number.isFinite)))throw Error('Cada línea debe contener dos números: x,y.');p.sort((a,b)=>a[0]-b[0]);if(p.length<2)throw Error('Ingresa al menos dos puntos.');if(new Set(p.map(r=>r[0])).size!==p.length)throw Error('Los valores x deben ser distintos.');return p}
+function solve(A,b){let n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let k=0;k<n;k++){let p=k;for(let i=k+1;i<n;i++)if(Math.abs(M[i][k])>Math.abs(M[p][k]))p=i;if(Math.abs(M[p][k])<1e-14)throw Error('La matriz es singular.');[M[k],M[p]]=[M[p],M[k]];let q=M[k][k];for(let j=k;j<=n;j++)M[k][j]/=q;for(let i=0;i<n;i++)if(i!==k){q=M[i][k];for(let j=k;j<=n;j++)M[i][j]-=q*M[k][j]}}return M.map(r=>r[n])}
+function polyEval(co,x){return co.reduce((v,c)=>v*x+c,0)}
+function calculate(){
+try{$('output').innerHTML='';let method=$('method').value;
+if(current==='roots')roots(method);
+if(current==='interp')interpolate(method);
+if(current==='integral')integrate(method);
+if(current==='deriv')differentiate(method);
+if(current==='ode')ode(method);
+}catch(e){$('output').innerHTML=`<div class="error"><b>No se pudo completar el cálculo:</b> ${esc(e.message)}</div>`}
+}
+function roots(m){
+let f=expr($('f').value),tol=num('tol'),max=Math.max(1,Math.floor(num('max'))),rows=[],root,err;
+if(tol<=0)throw Error('La tolerancia debe ser positiva.');
+if(m==='Bisección'){let a=num('a'),b=num('b'),fa=f(a),fb=f(b);if(fa*fb>0)throw Error('Bisección requiere f(a) y f(b) con signos opuestos.');for(let i=1;i<=max;i++){let c=(a+b)/2,fc=f(c);err=Math.abs(b-a)/2;rows.push([i,a,b,c,fc,err]);if(Math.abs(fc)<tol||err<tol){root=c;break}if(fa*fc<0){b=c;fb=fc}else{a=c;fa=fc}}}
+else if(m==='Newton-Raphson'){let x=num('x0');for(let i=1;i<=max;i++){let fx=f(x),h=1e-6*Math.max(1,Math.abs(x)),df=(f(x+h)-f(x-h))/(2*h);if(Math.abs(df)<1e-14)throw Error('La derivada aproximada es cero; cambia el valor inicial.');let xn=x-fx/df;err=Math.abs(xn-x);rows.push([i,x,fx,df,xn,err]);x=xn;if(err<tol||Math.abs(f(x))<tol){root=x;break}}}
+else{let x0=num('x0'),x1=num('x1');for(let i=1;i<=max;i++){let f0=f(x0),f1=f(x1),den=f1-f0;if(Math.abs(den)<1e-14)throw Error('División entre cero en la secante.');let x2=x1-f1*(x1-x0)/den;err=Math.abs(x2-x1);rows.push([i,x0,x1,x2,f(x2),err]);x0=x1;x1=x2;if(err<tol||Math.abs(f(x2))<tol){root=x2;break}}}
+if(root===undefined)root=m==='Bisección'?rows.at(-1)[3]:rows.at(-1)[m==='Newton-Raphson'?4:3];
+show('Resultado',`<div class="answer">Raíz aproximada: ${fmt(root)}</div><p>f(raíz) = ${fmt(f(root))} · Error aproximado = ${fmt(err)}</p><span class="method-chip">${m}</span>`);
+show('Procedimiento e iteraciones',table(m==='Bisección'?['i','a','b','c','f(c)','Error']:m==='Newton-Raphson'?['i','xᵢ','f(xᵢ)','f′(xᵢ)','xᵢ₊₁','Error']:['i','xᵢ₋₁','xᵢ','xᵢ₊₁','f(xᵢ₊₁)','Error'],rows));
+let a=m==='Bisección'?num('a')-1:num('x0')-2,b=m==='Bisección'?num('b')+1:num('x1')+2;if(a===b){a-=2;b+=2}attachGraph('Gráfica de la función',f,a,b,[[root,f(root)]]);
+}
+function interpolate(m){
+ let p=parsePoints(),x=num('x'),n=p.length,co=[],cols=[],bcoef=[],ccoef=[],dcoef=[];
+ if(m==='Lagrange'){
+  let val=0,terms=[];
+  for(let i=0;i<n;i++){let L=1;for(let j=0;j<n;j++)if(i!==j)L*=(x-p[j][0])/(p[i][0]-p[j][0]);let t=p[i][1]*L;val+=t;terms.push([i,p[i][0],p[i][1],L,t]);}
+  show('Resultado',`<div class="answer">P(${fmt(x)}) = ${fmt(val)}</div><span class="method-chip">Lagrange</span>`);
+  show('Contribución de cada término',table(['i','xᵢ','yᵢ','Lᵢ(x)','yᵢLᵢ(x)'],terms));
+ } else if(m==='Matriz (Vandermonde)'){
+  let A=p.map(([xi])=>Array.from({length:n},(_,j)=>Math.pow(xi,n-1-j))),bb=p.map(r=>r[1]);co=solve(A,bb);let val=polyEval(co,x);
+  show('Resultado',`<div class="answer">P(${fmt(x)}) = ${fmt(val)}</div><p>Coeficientes (mayor a menor grado): ${co.map(fmt).join(', ')}</p>`);
+  show('Sistema de Vandermonde',`<pre>${A.map((r,i)=>'['+r.map(fmt).join(', ')+'] · a = '+fmt(bb[i])).join('\n')}</pre>`);
+ } else if(m==='Newton por diferencias divididas'){
+  cols=[p.map(r=>r[1])];
+  for(let k=1;k<n;k++){let next=[];for(let i=0;i<n-k;i++)next.push((cols[k-1][i+1]-cols[k-1][i])/(p[i+k][0]-p[i][0]));cols.push(next);}
+  let val=cols[0][0],prod=1,poly=String(fmt(cols[0][0]));
+  for(let k=1;k<n;k++){prod*=x-p[k-1][0];val+=cols[k][0]*prod;poly+=` + (${fmt(cols[k][0])})·${p.slice(0,k).map(r=>`(x-${fmt(r[0])})`).join('')}`;}
+  show('Resultado',`<div class="answer">P(${fmt(x)}) = ${fmt(val)}</div><pre>P(x) = ${esc(poly)}</pre>`);
+  show('Tabla de diferencias divididas',table(['x','f[x]','1.ª dif.','2.ª dif.','3.ª dif.','4.ª dif.'],p.map((r,i)=>[r[0],...cols.map(c=>c[i]??'—')])));
+ } else {
+  if(n<3)throw Error('Los splines cúbicos requieren al menos 3 puntos.');
+  let hh=[],alpha=[],ll=Array(n).fill(0),mu=Array(n).fill(0),z=Array(n).fill(0),cc=Array(n).fill(0);bcoef=Array(n-1);dcoef=Array(n-1);
+  for(let i=0;i<n-1;i++)hh[i]=p[i+1][0]-p[i][0];
+  for(let i=1;i<n-1;i++)alpha[i]=3/hh[i]*(p[i+1][1]-p[i][1])-3/hh[i-1]*(p[i][1]-p[i-1][1]);
+  ll[0]=1;
+  for(let i=1;i<n-1;i++){ll[i]=2*(p[i+1][0]-p[i-1][0])-hh[i-1]*mu[i-1];mu[i]=hh[i]/ll[i];z[i]=(alpha[i]-hh[i-1]*z[i-1])/ll[i];}
+  ll[n-1]=1;
+  for(let j=n-2;j>=0;j--){cc[j]=z[j]-mu[j]*cc[j+1];bcoef[j]=(p[j+1][1]-p[j][1])/hh[j]-hh[j]*(cc[j+1]+2*cc[j])/3;dcoef[j]=(cc[j+1]-cc[j])/(3*hh[j]);}
+  let ii=p.findIndex((r,k)=>k<n-1&&x>=r[0]&&x<=p[k+1][0]);if(ii<0)ii=x<p[0][0]?0:n-2;
+  let dx=x-p[ii][0],val=p[ii][1]+bcoef[ii]*dx+cc[ii]*dx*dx+dcoef[ii]*dx**3;
+  show('Resultado',`<div class="answer">S(${fmt(x)}) = ${fmt(val)}</div><p>Intervalo utilizado: [${fmt(p[ii][0])}, ${fmt(p[ii+1][0])}]</p>`);
+  show('Coeficientes de los splines',table(['Intervalo','aᵢ','bᵢ','cᵢ','dᵢ'],p.slice(0,-1).map((r,j)=>[`${fmt(r[0])} a ${fmt(p[j+1][0])}`,r[1],bcoef[j],cc[j],dcoef[j]])));
+  ccoef=cc;
+ }
+ let fn;
+ if(m==='Matriz (Vandermonde)')fn=t=>polyEval(co,t);
+ else if(m==='Lagrange')fn=t=>{let v=0;for(let i=0;i<n;i++){let L=1;for(let j=0;j<n;j++)if(i!==j)L*=(t-p[j][0])/(p[i][0]-p[j][0]);v+=p[i][1]*L;}return v;};
+ else if(m==='Splines cúbicos')fn=t=>{let ii=p.findIndex((r,k)=>k<n-1&&t>=r[0]&&t<=p[k+1][0]);if(ii<0)ii=t<p[0][0]?0:n-2;let dx=t-p[ii][0];return p[ii][1]+bcoef[ii]*dx+ccoef[ii]*dx*dx+dcoef[ii]*dx**3;};
+ else fn=t=>{let v=cols[0][0],pr=1;for(let k=1;k<n;k++){pr*=t-p[k-1][0];v+=cols[k][0]*pr;}return v;};
+ attachGraph('Curva interpolante y puntos',fn,p[0][0],p[n-1][0],p);
+}
+function integrate(m){
+let f=expr($('f').value),a=num('a'),b=num('b'),n=Math.floor(num('n'));if(!(b>a))throw Error('El límite superior debe ser mayor que el inferior.');if(n<1)throw Error('n debe ser positivo.');let h=(b-a)/n,rows=[],sum=0;
+if(m==='Trapecio'){sum=(f(a)+f(b))/2;for(let i=1;i<n;i++)sum+=f(a+i*h);sum*=h;for(let i=0;i<=n;i++)rows.push([i,a+i*h,f(a+i*h),i===0||i===n?1:2]);}
+else if(m==='Simpson 1/3'){if(n%2)throw Error('Simpson 1/3 requiere un número par de subintervalos n.');sum=f(a)+f(b);for(let i=1;i<n;i++)sum+=(i%2?4:2)*f(a+i*h);sum*=h/3;for(let i=0;i<=n;i++)rows.push([i,a+i*h,f(a+i*h),i===0||i===n?1:i%2?4:2]);}
+else{if(n%3)throw Error('Simpson 3/8 requiere que n sea múltiplo de 3.');sum=f(a)+f(b);for(let i=1;i<n;i++)sum+=(i%3===0?2:3)*f(a+i*h);sum*=3*h/8;for(let i=0;i<=n;i++)rows.push([i,a+i*h,f(a+i*h),i===0||i===n?1:i%3===0?2:3]);}
+show('Resultado',`<div class="answer">Integral aproximada = ${fmt(sum)}</div><p>h = ${fmt(h)} · Subintervalos = ${n}</p><span class="method-chip">${m}</span>`);show('Tabla de evaluación',table(['i','xᵢ','f(xᵢ)','Peso'],rows));attachGraph('Gráfica del integrando',f,a,b);
+}
+function differentiate(m){
+let f=expr($('f').value),x=num('x'),h=num('h'),order=Math.max(2,Math.min(6,Math.floor(num('order')))),scheme=$('scheme').value;if(h<=0)throw Error('El paso h debe ser positivo.');let val,rows=[];
+if(m==='Series de Taylor'){let xs=Array.from({length:order+1},(_,i)=>x+i*h),A=xs.map((t,i)=>Array.from({length:order+1},(_,j)=>Math.pow(i,j))),y=xs.map(f),coef=solve(A,y);val=coef[1]/h;for(let i=0;i<xs.length;i++)rows.push([i,xs[i],f(xs[i]),coef[i]]);show('Resultado',`<div class="answer">f′(${fmt(x)}) ≈ ${fmt(val)}</div><p>Se ajusta el polinomio de Taylor local con ${order+1} muestras y se toma su coeficiente lineal.</p><pre>P(t) = ${coef.map((c,i)=>`(${fmt(c)})·((t-${fmt(x)})/${fmt(h)})^${i}`).join(' + ')}</pre>`);show('Muestras y coeficientes',table(['i','xᵢ','f(xᵢ)','Coeficiente aᵢ'],rows));}
+else{let s=scheme;if(s==='Central')val=(f(x+h)-f(x-h))/(2*h);else if(s==='Progresiva')val=(f(x+h)-f(x))/h;else val=(f(x)-f(x-h))/h;rows=[[x-h,f(x-h)],[x,f(x)],[x+h,f(x+h)]].map(r=>r);show('Resultado',`<div class="answer">f′(${fmt(x)}) ≈ ${fmt(val)}</div><p>Esquema: ${s} · Paso h = ${fmt(h)}</p>`);show('Valores utilizados',table(['x','f(x)'],rows));}
+}
+function ode(m){
+let f=expr($('f').value,['x','y']),x=num('x0'),y=num('y0'),h=num('h'),n=Math.floor(num('n'));if(h===0||n<1)throw Error('El paso debe ser distinto de cero y n debe ser positivo.');let rows=[[0,x,y]],steps=[];
+for(let i=1;i<=n;i++){let yn;if(m==='Euler'){let k1=f(x,y);yn=y+h*k1;steps.push([i,x,y,k1,'—','—','—',yn])}else{let k1=f(x,y),k2=f(x+h/2,y+h*k1/2),k3=f(x+h/2,y+h*k2/2),k4=f(x+h,y+h*k3);yn=y+h*(k1+2*k2+2*k3+k4)/6;steps.push([i,x,y,k1,k2,k3,k4,yn])}x+=h;y=yn;rows.push([i,x,y])}
+show('Resultado',`<div class="answer">y(${fmt(x)}) ≈ ${fmt(y)}</div><p>Valor inicial: (${fmt(num('x0'))}, ${fmt(num('y0'))}) · Paso h = ${fmt(h)}</p><span class="method-chip">${m}</span>`);
+show('Procedimiento por pasos',table(m==='Euler'?['i','xᵢ','yᵢ','k₁','k₂','k₃','k₄','yᵢ₊₁']:['i','xᵢ','yᵢ','k₁','k₂','k₃','k₄','yᵢ₊₁'],steps));show('Tabla de solución',table(['i','xᵢ','yᵢ'],rows));
+let c=document.createElement('canvas');c.width=900;c.height=300;let ctx=c.getContext('2d'),ys=rows.map(r=>r[2]),xmin=rows[0][1],xmax=rows.at(-1)[1],ymin=Math.min(...ys),ymax=Math.max(...ys);if(ymin===ymax){ymin-=1;ymax+=1}let X=t=>45+(t-xmin)/(xmax-xmin||1)*820,Y=v=>270-(v-ymin)/(ymax-ymin)*240;ctx.strokeStyle='#40516e';ctx.beginPath();ctx.moveTo(45,15);ctx.lineTo(45,270);ctx.lineTo(870,270);ctx.stroke();ctx.strokeStyle='#69a7ff';ctx.lineWidth=2;ctx.beginPath();rows.forEach((r,i)=>i?ctx.lineTo(X(r[1]),Y(r[2])):ctx.moveTo(X(r[1]),Y(r[2])));ctx.stroke();ctx.fillStyle='#6ee7b7';rows.forEach(r=>{ctx.beginPath();ctx.arc(X(r[1]),Y(r[2]),4,0,7);ctx.fill()});show('Gráfica de la solución aproximada','');$('output').lastElementChild.appendChild(c);
+}
+render();
 </script>
-</body>
-</html>
+</body></html>
